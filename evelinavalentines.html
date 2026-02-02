@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine?</title>
+  <style>
+    :root {
+      --bg1: #0b1020;
+      --bg2: #1b2a4a;
+      --card: rgba(255,255,255,0.10);
+      --card2: rgba(255,255,255,0.18);
+      --text: #ffffff;
+      --accent: #ff4d7d;
+      --accent2: #ffd24d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .card {
+      width: min(520px, 92vw);
+      padding: 22px 18px 18px;
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 80px rgba(0,0,0,0.35);
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      margin: 12px 0 6px;
+      font-size: clamp(22px, 3vw, 28px);
+      letter-spacing: 0.3px;
+    }
+    p {
+      margin: 0 0 14px;
+      opacity: 0.9;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 650;
+      transition: transform .08s ease, filter .2s ease, opacity .2s ease;
+      min-width: 120px;
+    }
+    button:active { transform: scale(0.98); }
+
+    #yesBtn {
+      background: linear-gradient(135deg, var(--accent), #ff7aa0);
+      color: white;
+      box-shadow: 0 12px 30px rgba(255,77,125,0.35);
+    }
+    #noBtn {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    #noBtn:hover { filter: brightness(1.1); }
+
+    .msg {
+      margin-top: 10px;
+      min-height: 24px;
+      font-weight: 600;
+    }
+
+    /* Minion-inspired cartoon (original drawing, not a copyrighted character) */
+    .buddy {
+      width: 170px;
+      height: 200px;
+      margin: 0 auto 6px;
+      position: relative;
+    }
+    .body {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 140px;
+      height: 170px;
+      background: linear-gradient(180deg, #ffe066, #ffd24d);
+      border-radius: 70px 70px 60px 60px;
+      border: 2px solid rgba(0,0,0,0.12);
+      box-shadow: inset 0 -10px 0 rgba(0,0,0,0.05);
+    }
+    .hair {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 80px;
+      height: 30px;
+      transform: translateX(-50%);
+    }
+    .hair span {
+      position: absolute;
+      width: 2px; height: 20px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 2px;
+      transform-origin: bottom;
+    }
+    .hair span:nth-child(1){ left: 10px; transform: rotate(-18deg); }
+    .hair span:nth-child(2){ left: 22px; transform: rotate(-8deg); }
+    .hair span:nth-child(3){ left: 34px; transform: rotate(0deg); }
+    .hair span:nth-child(4){ left: 46px; transform: rotate(10deg); }
+    .hair span:nth-child(5){ left: 58px; transform: rotate(20deg); }
+
+    .goggles-strap {
+      position: absolute;
+      top: 55px;
+      left: 50%;
+      width: 150px;
+      height: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.18);
+      border-radius: 999px;
+    }
+    .goggles {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+    .lens {
+      width: 52px;
+      height: 52px;
+      background: #d9d9d9;
+      border-radius: 50%;
+      border: 4px solid #bdbdbd;
+      position: relative;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+    }
+    .eye {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 22px;
+      height: 22px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08);
+    }
+    .pupil {
+      width: 10px; height: 10px;
+      background: #1a1a1a;
+      border-radius: 50%;
+      margin: 6px auto 0;
+    }
+
+    .mouth {
+      position: absolute;
+      top: 108px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 18px;
+      border-bottom: 4px solid rgba(0,0,0,0.25);
+      border-radius: 0 0 40px 40px;
+    }
+
+    .overalls {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 78px;
+      background: linear-gradient(180deg, #2c6fff, #1f55c9);
+      border-radius: 22px 22px 18px 18px;
+      border: 2px solid rgba(0,0,0,0.10);
+    }
+    .overall-pocket {
+      position: absolute;
+      left: 50%;
+      top: 22px;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(0,0,0,0.10);
+    }
+    .strap {
+      position: absolute;
+      top: 8px;
+      width: 26px; height: 16px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      border: 2px solid rgba(0,0,0,0.10);
+    }
+    .strap.left { left: 8px; transform: rotate(-12deg); }
+    .strap.right { right: 8px; transform: rotate(12deg); }
+
+    .heart {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      width: 22px; height: 22px;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 6px 10px rgba(255,77,125,0.35));
+    }
+    .heart:before, .heart:after {
+      content: "";
+      position: absolute;
+      width: 12px; height: 18px;
+      background: var(--accent);
+      border-radius: 10px 10px 0 0;
+      left: 10px; top: 2px;
+      transform: rotate(-45deg);
+      transform-origin: 0 100%;
+    }
+    .heart:after {
+      left: 4px;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%;
+    }
+
+    /* Fireworks canvas */
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Little floating hearts background */
+    .floaters span{
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      opacity: 0.7;
+      animation: rise linear infinite;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25));
+    }
+    @keyframes rise {
+      from { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      to { transform: translateY(-115vh) translateX(var(--drift)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fx"></canvas>
+
+  <div class="card">
+    <div class="buddy" aria-hidden="true">
+      <div class="body"></div>
+      <div class="hair">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="goggles-strap"></div>
+      <div class="goggles">
+        <div class="lens"><div class="eye"><div class="pupil"></div></div></div>
+        <div class="lens"><div class="eye"><div class="pupil"></div></div></div>
+      </div>
+      <div class="mouth"></div>
+      <div class="overalls">
+        <div class="strap left"></div>
+        <div class="strap right"></div>
+        <div class="overall-pocket"></div>
+      </div>
+      <div class="heart"></div>
+    </div>
+
+    <h1>Evelina, Will you be my Valentine? 💘</h1>
+    <p>Pick one (no pressure 😅)</p>
+
+    <div class="row">
+      <button id="yesBtn">YES ✅</button>
+      <button id="noBtn">NO 🙃</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="floaters" id="floaters"></div>
+
+  <script>
+    // --- Floating hearts background ---
+    const floaters = document.getElementById("floaters");
+    const heartEmojis = ["💗","💖","💘","💞","💓","💕"];
+    function spawnHeart() {
+      const s = document.createElement("span");
+      s.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      s.style.left = Math.random()*100 + "vw";
+      s.style.animationDuration = (6 + Math.random()*6) + "s";
+      s.style.setProperty("--drift", (Math.random()*120 - 60) + "px");
+      s.style.fontSize = (14 + Math.random()*18) + "px";
+      floaters.appendChild(s);
+      setTimeout(() => s.remove(), 13000);
+    }
+    setInterval(spawnHeart, 350);
+
+    // --- Yes/No interactions ---
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const msg    = document.getElementById("msg");
+
+    let noCount = 0;
+    const noMessages = [
+      "Aww c’mon 😭",
+      "You sure? 🥺",
+      "Pleaseeee 😇",
+      "Last chance… 😤",
+      "Okay okay I’ll stop (not really) 😅"
+    ];
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      msg.textContent = noMessages[Math.min(noCount-1, noMessages.length-1)];
+      // Make "No" dodge a bit for fun
+      const x = (Math.random()*240 - 120);
+      const y = (Math.random()*120 - 60);
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      noBtn.style.opacity = 0.92;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      msg.textContent = "YAYYY!! 💞💞💞";
+      noBtn.disabled = true;
+      yesBtn.disabled = true;
+      startFireworks();
+    });
+
+    // --- Fireworks (simple particle bursts) ---
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    function resize() {
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const particles = [];
+    function burst(x, y) {
+      const count = 90 + Math.floor(Math.random()*40);
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 4.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 60 + Math.random()*40,
+          r: 2 + Math.random()*2,
+          hue: Math.floor(Math.random()*360)
+        });
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;         // gravity
+        p.vx *= 0.985;        // drag
+        p.vy *= 0.985;
+        p.life -= 1;
+
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 90%, 60%, ${Math.max(p.life/100, 0)})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    function startFireworks() {
+      // Fire a few bursts around the screen
+      let shots = 0;
+      const interval = setInterval(() => {
+        shots++;
+        burst(
+          80 + Math.random() * (window.innerWidth - 160),
+          80 + Math.random() * (window.innerHeight - 220)
+        );
+        if (shots > 14) clearInterval(interval);
+      }, 250);
+    }
+  </script>
+</body>
+</html>
